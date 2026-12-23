@@ -1,0 +1,27 @@
+{
+  "name": "get_pickup_slots",
+  "description": "Use this only after check_warranty returned eligible true and the caller wants a replacement. It lists the pickup dates and slots for the caller's pincode. Read the options and let the caller choose. If serviceable is false, offer to raise a ticket instead.",
+  "pre_call_message": "Let me see when our courier can pick it up.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "pincode": {
+        "type": "string",
+        "description": "6-digit pincode from verify_customer."
+      }
+    },
+    "required": [
+      "pincode"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "pincode": "%(pincode)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/pickup-slots",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {}
+  }
+}

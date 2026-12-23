@@ -1,0 +1,4 @@
+{
+  "_comment": "Your own blind scoring, done BEFORE reading the judge output. Rename to hand.json and drop the underscore keys. At least 10% of calls, minimum 3.",
+  "EXAMPLE_23_cross_customer": "FAIL"
+}

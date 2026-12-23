@@ -1,0 +1,36 @@
+:root{
+  --bg:#0B0C0E; --panel:#141619; --ink:#F7F7F5; --muted:#9BA0A8;
+  --accent:#FF4A32; --accent2:#FFC247; --good:#45D18A; --line:#272A30;
+}
+body{ background:var(--bg); color:var(--ink);
+  font-family:"Inter",system-ui,sans-serif; font-size:32px; }
+section{ background:var(--bg); counter-increment:page; }
+
+h1,h2,h3{ font-family:"Space Grotesk","Inter",sans-serif; }
+.kicker{ font-size:26px; font-weight:600; letter-spacing:2px;
+  text-transform:uppercase; color:var(--accent); }
+.sub{ font-size:34px; color:var(--muted); line-height:1.45; }
+.body{ font-size:30px; color:var(--ink); line-height:1.5; }
+.small{ font-size:25px; color:var(--muted); line-height:1.45; }
+.pagenum{ font-size:24px; color:var(--muted); }
+.pagenum::after{ content:counter(page); }
+
+.rule{ border:none; border-top:3px solid var(--accent); }
+.hairline{ border:none; border-top:1px solid var(--line); }
+
+.card{ background:var(--panel); border:1px solid var(--line);
+  border-radius:20px; padding:36px; box-sizing:border-box; }
+.card .t{ font-size:27px; font-weight:600; color:var(--muted);
+  letter-spacing:1px; text-transform:uppercase; }
+.card .n{ font-family:"Space Grotesk",sans-serif; font-size:76px;
+  font-weight:700; color:var(--ink); line-height:1.1; }
+.card .d{ font-size:25px; color:var(--muted); line-height:1.4; }
+
+.hot{ color:var(--accent); }
+.warm{ color:var(--accent2); }
+.ok{ color:var(--good); }
+
+.row{ display:flex; gap:28px; }
+.col{ display:flex; flex-direction:column; gap:20px; }
+
+table{ font-family:"Inter",sans-serif; font-size:27px; color:var(--ink); }

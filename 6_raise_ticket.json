@@ -1,0 +1,46 @@
+{
+  "name": "raise_ticket",
+  "description": "Use this before any transfer to a human, or when you cannot solve the problem: the caller is angry or asks for a person, the product arrived damaged, the wrong item came, they want a refund, the issue is not covered, or there is no pickup at their pincode. Confirm the summary with the caller first.",
+  "pre_call_message": "I understand. Let me raise this with a specialist right away.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "phone": {
+        "type": "string",
+        "description": "Caller's 10-digit mobile number."
+      },
+      "reason": {
+        "type": "string",
+        "description": "One of: damaged_on_arrival, wrong_item, refund_request, angry_customer, other."
+      },
+      "summary": {
+        "type": "string",
+        "description": "One or two sentences: what the caller said and what you already tried."
+      },
+      "order_id": {
+        "type": "string",
+        "description": "Order ID if known, for example BOAT-482303. Optional. If you do not know the order, send the string unknown or leave it out; both are accepted."
+      }
+    },
+    "required": [
+      "phone",
+      "reason",
+      "summary"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "phone": "%(phone)s",
+      "reason": "%(reason)s",
+      "summary": "%(summary)s",
+      "order_id": "%(order_id)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/tickets",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

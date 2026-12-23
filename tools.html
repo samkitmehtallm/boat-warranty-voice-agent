@@ -1,0 +1,18 @@
+<section id="tools" data-transition="push">
+  <p class="kicker" style="position:absolute; left:128px; top:128px;">The integration</p>
+  <h2 style="position:absolute; left:128px; top:184px; width:1500px; font-size:64px; font-weight:700; line-height:1.15;">Six tools against one live order API</h2>
+  <table style="position:absolute; left:128px; top:340px; width:1664px; font-size:28px;">
+    <tr><th style="width:23%; text-align:left;">Tool</th><th style="width:9%; text-align:left;">Method</th><th style="width:40%; text-align:left;">What it does</th><th style="width:28%; text-align:left;">Filler line the caller hears</th></tr>
+    <tr><td>verify_customer</td><td>GET</td><td>Finds the caller and their orders</td><td>&ldquo;One moment while I find your orders.&rdquo;</td></tr>
+    <tr><td>get_order_status</td><td>GET</td><td>Where one order is, or when it arrived</td><td>&ldquo;Let me check that order for you.&rdquo;</td></tr>
+    <tr><td>check_warranty</td><td>GET</td><td>Covered or not, and why</td><td>&ldquo;Let me check your warranty.&rdquo;</td></tr>
+    <tr><td>get_pickup_slots</td><td>GET</td><td>Real courier dates for that pincode</td><td>&ldquo;Let me see when our courier can pick it up.&rdquo;</td></tr>
+    <tr><td>book_replacement</td><td>POST</td><td>Books the pickup, returns the RPL number</td><td>&ldquo;Perfect. I am booking your replacement now.&rdquo;</td></tr>
+    <tr><td>raise_ticket</td><td>POST</td><td>Escalates to a human with a summary</td><td>&ldquo;Let me raise this with a specialist right away.&rdquo;</td></tr>
+  </table>
+  <div class="card" style="position:absolute; left:128px; top:742px; width:1664px; padding:36px;">
+    <p class="body">Every tool has a <b>pre_call_message</b>. That is not decoration &mdash; it is what stops a 4.8&nbsp;second lookup sounding like a dropped call. A customer who hangs up and redials is a call boAt pays for twice.</p>
+  </div>
+  <p class="pagenum" style="position:absolute; left:1792px; top:952px;"></p>
+  <aside>Note the two POST tools. They are the only ones that change anything, and they are the only ones that need a clear yes first.</aside>
+</section>

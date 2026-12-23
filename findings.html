@@ -1,0 +1,22 @@
+<section id="findings" data-section="What testing the live API actually found" data-transition="push">
+  <p class="kicker" style="position:absolute; left:128px; top:128px;">What I found</p>
+  <h2 style="position:absolute; left:128px; top:184px; width:1600px; font-size:64px; font-weight:700; line-height:1.15;">I tested the API before I built the agent. Four things were wrong.</h2>
+  <div class="card" style="position:absolute; left:128px; top:372px; width:818px; height:252px;">
+    <p class="t hot">1 &middot; Silent build-time trap</p>
+    <p class="body" style="margin-top:12px;"><b>Both POST tools were missing Content-Type.</b> A form-encoded body returns a hard 422. Every GET works &mdash; so you sail through nine tests feeling good, and the first thing that breaks is the actual booking.</p>
+  </div>
+  <div class="card" style="position:absolute; left:974px; top:372px; width:818px; height:252px;">
+    <p class="t hot">2 &middot; The prompt fought itself</p>
+    <p class="body" style="margin-top:12px;"><b>Rule 5 said &ldquo;say the tool's message&rdquo;. Step 5 said &ldquo;don't read every slot&rdquo;.</b> The slots message <i>is</i> all six slots in one breath. The model had to pick a side, and you could not predict which.</p>
+  </div>
+  <div class="card" style="position:absolute; left:128px; top:652px; width:818px; height:252px;">
+    <p class="t warm">3 &middot; No double-book protection</p>
+    <p class="body" style="margin-top:12px;"><b>Bookings do not persist.</b> Book the same order twice and you get two confirmations, not a 409. Nothing server-side stops a second courier. Prompt discipline is the only guard today.</p>
+  </div>
+  <div class="card" style="position:absolute; left:974px; top:652px; width:818px; height:252px;">
+    <p class="t ok">4 &middot; A bug that did not exist</p>
+    <p class="body" style="margin-top:12px;"><b>The brief predicted a 422 on raise_ticket.</b> I tested all three ways &mdash; omitted, placeholder, &ldquo;unknown&rdquo;. All return 200. The workaround was solving a non-problem, and it cost something real.</p>
+  </div>
+  <p class="pagenum" style="position:absolute; left:1792px; top:952px;"></p>
+  <aside>45 automated assertions, re-runnable in ten seconds. I run them before every prompt change so a fix cannot silently break something else.</aside>
+</section>

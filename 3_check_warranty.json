@@ -1,0 +1,33 @@
+{
+  "name": "check_warranty",
+  "description": "Use this after the caller has said which order is faulty and what is wrong with it. It says whether a free replacement is possible. Map the caller's words to one issue value. Do not offer a replacement unless eligible is true.",
+  "pre_call_message": "Let me check your warranty.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "Order ID, for example BOAT-482301."
+      },
+      "issue": {
+        "type": "string",
+        "description": "One of: no_sound, not_charging, bluetooth_pairing, battery_drain, physical_damage, water_damage. Use physical_damage if the product is cracked or broken, water_damage if it got wet."
+      }
+    },
+    "required": [
+      "order_id",
+      "issue"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "GET",
+    "param": {
+      "order_id": "%(order_id)s",
+      "issue": "%(issue)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/warranty",
+    "api_token": "Bearer ${MESA_API_KEY}",
+    "headers": {}
+  }
+}

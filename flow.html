@@ -1,0 +1,15 @@
+<section id="flow" data-transition="push">
+  <p class="kicker" style="position:absolute; left:128px; top:128px;">The call</p>
+  <h2 style="position:absolute; left:128px; top:184px; width:1500px; font-size:64px; font-weight:700; line-height:1.15;">Four tools, in order, with one escape hatch</h2>
+  <div class="card" style="position:absolute; left:128px; top:352px; width:372px; height:240px;"><p class="t hot">Step 1</p><p class="body" style="font-weight:600; font-size:34px; margin-top:10px;">verify_customer</p><p class="d" style="margin-top:12px;">Mobile + pincode. Nothing is shared until this returns verified.</p></div>
+  <div class="card" style="position:absolute; left:558px; top:352px; width:372px; height:240px;"><p class="t hot">Step 2</p><p class="body" style="font-weight:600; font-size:34px; margin-top:10px;">check_warranty</p><p class="d" style="margin-top:12px;">Order + one of six issue values. Covered, or not.</p></div>
+  <div class="card" style="position:absolute; left:988px; top:352px; width:372px; height:240px;"><p class="t hot">Step 3</p><p class="body" style="font-weight:600; font-size:34px; margin-top:10px;">get_pickup_slots</p><p class="d" style="margin-top:12px;">Real courier dates for that pincode. One date offered at a time.</p></div>
+  <div class="card" style="position:absolute; left:1418px; top:352px; width:374px; height:240px;"><p class="t hot">Step 4</p><p class="body" style="font-weight:600; font-size:34px; margin-top:10px;">book_replacement</p><p class="d" style="margin-top:12px;">Only after a read-back and a clear yes.</p></div>
+  <x-connector x1="500" y1="472" x2="558" y2="472" head="end" style="color:#FF4A32; border-width:3px;"></x-connector>
+  <x-connector x1="930" y1="472" x2="988" y2="472" head="end" style="color:#FF4A32; border-width:3px;"></x-connector>
+  <x-connector x1="1360" y1="472" x2="1418" y2="472" head="end" style="color:#FF4A32; border-width:3px;"></x-connector>
+  <div class="card" style="position:absolute; left:128px; top:668px; width:802px; height:200px; border-color:#FFC247;"><p class="t warm">Escape hatch</p><p class="body" style="font-weight:600; font-size:34px; margin-top:10px;">raise_ticket &rarr; transfer</p><p class="d" style="margin-top:12px;">Angry, refund, damaged, wrong item, or anything she cannot resolve. The ticket always comes first.</p></div>
+  <div class="card" style="position:absolute; left:990px; top:668px; width:802px; height:200px;"><p class="t">On demand</p><p class="body" style="font-weight:600; font-size:34px; margin-top:10px;">get_order_status</p><p class="d" style="margin-top:12px;">Only when the caller asks where an order is, or when it was delivered. Never starts a replacement.</p></div>
+  <p class="pagenum" style="position:absolute; left:1792px; top:952px;"></p>
+  <aside>Six tools total. Four in sequence, one on demand, one escape hatch. Every tool carries a pre_call_message so the caller hears something while the round trip happens.</aside>
+</section>

@@ -1,0 +1,21 @@
+<section id="limits" data-transition="push">
+  <p class="kicker" style="position:absolute; left:128px; top:128px;">Honest limits</p>
+  <h2 style="position:absolute; left:128px; top:184px; width:1600px; font-size:64px; font-weight:700; line-height:1.15;">What this does not do yet</h2>
+  <div class="card" style="position:absolute; left:128px; top:340px; width:1664px; padding:34px;">
+    <p class="body"><b class="hot">1. Voice behaviour is unproven until the calls run.</b> Everything verified so far is the data layer. Containment is an estimate, not a measurement, and I have labelled it as one everywhere.</p>
+  </div>
+  <div class="card" style="position:absolute; left:128px; top:470px; width:1664px; padding:34px;">
+    <p class="body"><b class="hot">2. The order endpoints have no caller scoping.</b> A prompt is not an access control. Until boAt fixes this server-side, one badly-handled turn is a privacy incident.</p>
+  </div>
+  <div class="card" style="position:absolute; left:128px; top:600px; width:1664px; padding:34px;">
+    <p class="body"><b class="warm">3. Nothing prevents a double booking.</b> Needs a server-side idempotency key. One engineer, half a day.</p>
+  </div>
+  <div class="card" style="position:absolute; left:128px; top:730px; width:1664px; padding:34px;">
+    <p class="body"><b class="warm">4. STT on &ldquo;Rockerz 255 Pro Plus&rdquo; is untested.</b> The read-back is the mitigation, so a mishear costs one turn, not a wrong booking. Format noise is safe; a misheard <i>digit</i> is not.</p>
+  </div>
+  <div class="card" style="position:absolute; left:128px; top:860px; width:1664px; padding:34px;">
+    <p class="body"><b>5. Concurrency ceiling is 2 calls.</b> Measured on this account. Fine for a pilot, nowhere near 26,000 a month &mdash; raise it before week three.</p>
+  </div>
+  <p class="pagenum" style="position:absolute; left:1792px; top:952px;"></p>
+  <aside>Say these out loud rather than letting them be found. Hiding limits is listed in the brief as a reason for a low score.</aside>
+</section>

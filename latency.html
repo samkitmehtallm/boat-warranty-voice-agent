@@ -1,0 +1,23 @@
+<section id="latency" data-section="The numbers: latency, cost and the business case" data-transition="push">
+  <p class="kicker" style="position:absolute; left:128px; top:128px;">Latency</p>
+  <h2 style="position:absolute; left:128px; top:184px; width:1600px; font-size:64px; font-weight:700; line-height:1.15;">The order system is not where the time goes</h2>
+  <div class="row" style="position:absolute; left:128px; top:348px; width:1664px;">
+    <div class="card" style="width:404px;"><p class="t">API median</p><p class="n ok">175<span style="font-size:36px;">ms</span></p><p class="d">n = 45 assertions</p></div>
+    <div class="card" style="width:404px;"><p class="t">API p95</p><p class="n ok">357<span style="font-size:36px;">ms</span></p><p class="d">Target was under 500ms</p></div>
+    <div class="card" style="width:404px;"><p class="t">Slow record</p><p class="n warm">4.8<span style="font-size:36px;">s</span></p><p class="d">Deliberate. Covered by the filler line</p></div>
+    <div class="card" style="width:404px;"><p class="t">Voice turn p95</p><p class="n" style="color:var(--muted);">&mdash;</p><p class="d">From Bolna call logs. Not yet measured</p></div>
+  </div>
+  <p class="body" style="position:absolute; left:128px; top:628px; width:1664px; font-weight:600;">Where a voice turn actually goes</p>
+  <div style="position:absolute; left:128px; top:684px; width:1664px; height:56px;">
+    <div style="position:absolute; left:0; top:0; width:432px; height:56px; background:#3A3F47; border-radius:10px 0 0 10px;"></div>
+    <div style="position:absolute; left:436px; top:0; width:740px; height:56px; background:#FF4A32;"></div>
+    <div style="position:absolute; left:1180px; top:0; width:300px; height:56px; background:#FFC247;"></div>
+    <div style="position:absolute; left:1484px; top:0; width:180px; height:56px; background:#45D18A; border-radius:0 10px 10px 0;"></div>
+  </div>
+  <p class="small" style="position:absolute; left:128px; top:752px; width:1664px;">Endpointing wait 200&ndash;400ms &nbsp;&middot;&nbsp; <span class="hot">LLM first token 300&ndash;800ms</span> &nbsp;&middot;&nbsp; <span class="warm">TTS first byte 150&ndash;300ms</span> &nbsp;&middot;&nbsp; <span class="ok">API 175ms</span></p>
+  <div class="card" style="position:absolute; left:128px; top:816px; width:1664px; padding:34px;">
+    <p class="body">&ldquo;It will be slow once it hits your systems&rdquo; is the standard objection, and here it is <b>measurably false</b>. If a turn runs long it is the speech stack &mdash; a vendor choice I control &mdash; not an integration problem needing boAt engineering time.</p>
+  </div>
+  <p class="pagenum" style="position:absolute; left:1792px; top:952px;"></p>
+  <aside>Be honest that the voice p95 cell is empty until the calls are run. The API share is measured; the rest is a budget.</aside>
+</section>

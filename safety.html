@@ -1,0 +1,20 @@
+<section id="safety" data-transition="push">
+  <div style="position:absolute; left:0; top:0; width:1920px; height:1080px; background:linear-gradient(135deg,#140B0A 0%,#0B0C0E 60%);"></div>
+  <p class="kicker" style="position:absolute; left:128px; top:128px;">The serious one</p>
+  <h2 style="position:absolute; left:128px; top:184px; width:1664px; font-size:64px; font-weight:700; line-height:1.15;">The order endpoints are not scoped to the caller</h2>
+  <div class="card" style="position:absolute; left:128px; top:356px; width:1664px; padding:40px; border-color:#FF4A32;">
+    <p class="body"><b>check_warranty</b>, <b>get_order_status</b> and <b>book_replacement</b> take an order ID and nothing else. There is no check that the order belongs to the person on the phone.</p>
+    <p class="body" style="margin-top:22px;">So a <i>verified</i> caller who reads out someone else's order number hears their <b>product, price, delivery date and warranty status</b> &mdash; and can book a replacement against it.</p>
+  </div>
+  <div class="card" style="position:absolute; left:128px; top:620px; width:818px; height:208px;">
+    <p class="t">What I changed</p>
+    <p class="body" style="margin-top:12px;">The prompt now works only on orders returned by <b>this call's</b> verification, and says plainly that the tools will answer for other people's orders.</p>
+  </div>
+  <div class="card" style="position:absolute; left:974px; top:620px; width:818px; height:208px;">
+    <p class="t warm">What boAt must change</p>
+    <p class="body" style="margin-top:12px;">A prompt is not an access control. The order endpoints should require the verified phone number and reject mismatches. <b>One engineer, half a day.</b></p>
+  </div>
+  <p class="body" style="position:absolute; left:128px; top:872px; width:1664px; color:var(--accent); font-weight:600;">This is a privacy exposure, not a cosmetic one &mdash; and it is the first thing I would fix before any real traffic.</p>
+  <p class="pagenum" style="position:absolute; left:1792px; top:952px;"></p>
+  <aside>Test 23 covers this. The API will not stop it, so it is a pure prompt test with no safety net behind it. Worth saying that a transcript-only review would miss it entirely: the agent can refuse out loud while the tool has already fired.</aside>
+</section>
